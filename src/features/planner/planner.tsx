@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Coffee, Film, Footprints, Lightbulb, LoaderCircle, Shirt, ShoppingBasket, Utensils, type LucideIcon } from "lucide-react";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import type { ChapterProps } from "@/components/layout/experience";
 import { Button } from "@/components/ui/button";
 import { Chapter } from "@/components/ui/chapter";
@@ -88,26 +88,22 @@ export function Planner({ go }: ChapterProps) {
           <Group title={t(ui.what)}>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {invitation.activities.map((a) => (
-                <Tile key={a.id} name="activity" icon={ICONS[a.icon]} label={t(a.label)} checked={plan.activity === a.id} onSelect={() => change({ activity: a.id })} />
+                <Tile key={a.id} name="activity" icon={ICONS[a.icon]} label={t(a.label)} checked={plan.activity === a.id} onSelect={() => change({ activity: a.id, customActivity: "" })} />
               ))}
-              <Tile name="activity" icon={Lightbulb} label={t(ui.other)} checked={plan.activity === OTHER} onSelect={() => change({ activity: OTHER })} />
+              <Tile name="activity" icon={Lightbulb} label={t(ui.other)} checked={plan.activity === OTHER} onSelect={() => change({ activity: OTHER })} opens="custom-activity" />
             </div>
-            {plan.activity === OTHER && (
-              <label className="mt-4 block">{t(ui.otherActivity)}<input id="custom-activity" maxLength={100} value={plan.customActivity} onChange={(e) => change({ customActivity: e.target.value })} className="field mt-1" /></label>
-            )}
+            <OwnIdea id="custom-activity" label={t(ui.otherActivity)} hint={t(ui.otherActivityHint)} value={plan.customActivity} onType={(customActivity) => change({ customActivity, activity: OTHER })} />
           </Group>
 
           <Group title={t(ui.where)}>
             <div className="flex flex-wrap gap-2">
               {[...invitation.locations, { id: OTHER, label: ui.other }].map((l) => (
                 <label key={l.id} className={`relative flex min-h-11 items-center rounded-full border px-4 has-focus-visible:outline-3 has-focus-visible:outline-rose ${plan.location === l.id ? "border-rose bg-primary" : "border-primary bg-white hover:bg-blush"}`}>
-                  <input type="radio" name="location" checked={plan.location === l.id} onChange={() => change({ location: l.id })} className="absolute inset-0 opacity-0" />{t(l.label)}
+                  <input type="radio" name="location" checked={plan.location === l.id} onChange={() => change(l.id === OTHER ? { location: OTHER } : { location: l.id, customLocation: "" })} onClick={l.id === OTHER ? focusOnTap("custom-location") : undefined} className="absolute inset-0 opacity-0" />{t(l.label)}
                 </label>
               ))}
             </div>
-            {plan.location === OTHER && (
-              <label className="mt-4 block">{t(ui.otherPlace)}<input id="custom-location" maxLength={100} value={plan.customLocation} onChange={(e) => change({ customLocation: e.target.value })} className="field mt-1" /></label>
-            )}
+            <OwnIdea id="custom-location" label={t(ui.otherPlace)} hint={t(ui.otherPlaceHint)} value={plan.customLocation} onType={(customLocation) => change({ customLocation, location: OTHER })} />
           </Group>
 
           <div>
@@ -150,10 +146,18 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   return <fieldset className="min-w-0"><legend className="mb-3 font-heading text-2xl">{title}</legend>{children}</fieldset>;
 }
 
-function Tile({ name, icon: Icon, label, checked, onSelect }: { name: string; icon: LucideIcon; label: string; checked: boolean; onSelect: () => void }) {
+/** Moves to the text box after a tap. Arrow keys also "click" radios, with detail 0, and must not jump. */
+const focusOnTap = (id: string) => (e: MouseEvent) => { if (e.detail > 0) document.getElementById(id)?.focus(); };
+
+/** Always visible. Typing in it chooses "My own idea" by itself. */
+function OwnIdea({ id, label, hint, value, onType }: { id: string; label: string; hint: string; value: string; onType: (text: string) => void }) {
+  return <label className="mt-4 block">{label}<input id={id} maxLength={100} placeholder={hint} value={value} onChange={(e) => onType(e.target.value)} className="field mt-1" /></label>;
+}
+
+function Tile({ name, icon: Icon, label, checked, onSelect, opens }: { opens?: string; name: string; icon: LucideIcon; label: string; checked: boolean; onSelect: () => void }) {
   return (
     <label className={`relative flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-2xl border p-3 text-center leading-snug transition-colors has-focus-visible:outline-3 has-focus-visible:outline-rose ${checked ? "border-rose bg-primary" : "border-primary bg-white hover:bg-blush"}`}>
-      <input type="radio" name={name} checked={checked} onChange={onSelect} className="absolute inset-0 opacity-0" />
+      <input type="radio" name={name} checked={checked} onChange={onSelect} onClick={opens ? focusOnTap(opens) : undefined} className="absolute inset-0 opacity-0" />
       <Icon size={24} aria-hidden />{label}
     </label>
   );

@@ -137,9 +137,13 @@ export const invitation: InvitationConfig = {
   },
 
   dateSuggestions: [
-    { id: "friday", label: { en: "Friday evening", km: "ល្ងាចថ្ងៃសុក្រ" }, weekday: 5, time: "18:30" },
-    { id: "saturday", label: { en: "Saturday sunset", km: "ថ្ងៃលិច ថ្ងៃសៅរ៍" }, weekday: 6, time: "17:00" },
-    { id: "sunday", label: { en: "Sunday morning", km: "ព្រឹកថ្ងៃអាទិត្យ" }, weekday: 0, time: "09:30" },
+    { id: "monday", label: { en: "Monday", km: "ថ្ងៃចន្ទ" }, weekday: 1, time: "18:30" },
+    { id: "tuesday", label: { en: "Tuesday", km: "ថ្ងៃអង្គារ" }, weekday: 2, time: "18:30" },
+    { id: "wednesday", label: { en: "Wednesday", km: "ថ្ងៃពុធ" }, weekday: 3, time: "18:30" },
+    { id: "thursday", label: { en: "Thursday", km: "ថ្ងៃព្រហស្បតិ៍" }, weekday: 4, time: "18:30" },
+    { id: "friday", label: { en: "Friday", km: "ថ្ងៃសុក្រ" }, weekday: 5, time: "18:30" },
+    { id: "saturday", label: { en: "Saturday", km: "ថ្ងៃសៅរ៍" }, weekday: 6, time: "17:00" },
+    { id: "sunday", label: { en: "Sunday", km: "ថ្ងៃអាទិត្យ" }, weekday: 0, time: "09:30" },
   ],
 
   activities: [
