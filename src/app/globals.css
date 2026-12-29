@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #efa7bc;
+  --color-blush: #fce7ef;
+  --color-cream: #fff9f4;
+  --color-rose: #b76e79;
+  --color-ink: #573b48;
+  --font-heading: var(--font-playfair), var(--font-khmer-heading), Georgia, serif;
+  --font-body: var(--font-poppins), var(--font-khmer-body), system-ui, sans-serif;
+  --font-hand: var(--font-dancing), var(--font-khmer-hand), cursive;
+  --shadow-soft: 0 2px 6px rgb(183 110 121 / 0.1), 0 18px 40px -12px rgb(183 110 121 / 0.28);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-blush); color: var(--color-ink); font-family: var(--font-body); line-height: 1.6; -webkit-tap-highlight-color: transparent; }
+  /* Khmer stacks marks above and below its letters and needs more room. */
+  html:lang(km) :is(h1, h2, h3) { line-height: 1.5 !important; }
+  html:lang(km) body { line-height: 1.85; }
+  button, a, label, input[type="range"], input[type="radio"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-rose); outline-offset: 3px; }
+  h1:focus, h2:focus { outline: none; }
+  input[type="range"] { accent-color: var(--color-rose); }
+
+  @media (hover: hover) and (pointer: fine) {
+    body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 4l8 19 3-8 8-3z' fill='%23fff' stroke='%23B76E79' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto; }
+    button:not(:disabled), a, label, input[type="range"], input[type="radio"] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 27C7 20 3 15 3 10a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 5-4 10-13 17z' fill='%23EFA7BC' stroke='%23B76E79' stroke-width='2'/%3E%3C/svg%3E") 16 16, pointer; }
+  }
+}
+
+@layer components {
+  .card { @apply rounded-[28px] border border-white bg-white/85 shadow-soft; }
+  .field { @apply min-h-12 w-full rounded-2xl border border-primary bg-white px-4 py-2.5 text-base text-ink placeholder:text-ink/60; }
+}
+
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.sway { animation: sway 5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(1); } 45% { transform: scale(1.09); } }
+.beat { animation: beat 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
